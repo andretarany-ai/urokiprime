@@ -21,4 +21,5 @@ for (const f of files) {
 }
 if (summary) md += summary + "\n\n";
 md += "---\n<sub>Чтобы что-то поправить — напишите комментарий в этом issue, например «сделай подробнее задание 2». Проверьте ответ перед сдачей.</sub>\n";
+md += `\n<!-- uroki-result: ${JSON.stringify({ sha, files: files.map((f) => `${rel}/${f}`) })} -->\n`;
 process.stdout.write(md);

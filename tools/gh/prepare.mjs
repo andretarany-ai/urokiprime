@@ -72,4 +72,28 @@ for (const url of urls) {
     fs.appendFileSync("work/task.md", `\n\n(Примечание workflow: вложение ${url} не удалось скачать.)\n`);
   }
 }
+// ---- файлы, загруженные через сайт (ветка inbox) ----
+const inbox = /<!-- uroki-inbox: (tasks\/[\w.-]+) -->/.exec(issue.body || "");
+if (inbox) {
+  const enc = (p) => p.split("/").map(encodeURIComponent).join("/");
+  try {
+    const list = await api(`/contents/${enc(inbox[1])}?ref=inbox`);
+    for (const item of list.filter((x) => x.type === "file")) {
+      const res = await fetch(`https://api.github.com/repos/${repo}/contents/${enc(item.path)}?ref=inbox`, {
+        headers: { Authorization: `Bearer ${GITHUB_TOKEN}`, Accept: "application/vnd.github.raw" },
+      });
+      if (!res.ok) throw new Error(`${item.path}: ${res.status}`);
+      const buf = Buffer.from(await res.arrayBuffer());
+      let name = item.name;
+      while (used.has(name)) name = "_" + name;
+      used.add(name);
+      fs.writeFileSync(path.join("work/input", name), buf);
+      console.log(`из inbox: ${name} (${Math.round(buf.length / 1024)} КБ)`);
+    }
+  } catch (e) {
+    console.log(`не удалось забрать файлы из inbox: ${e.message}`);
+    fs.appendFileSync("work/task.md", `\n\n(Примечание workflow: файлы задания не удалось скачать: ${e.message})\n`);
+  }
+}
+
 console.log(`Комментариев: ${userComments.length}, вложений: ${used.size}`);
