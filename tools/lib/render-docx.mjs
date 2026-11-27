@@ -16,7 +16,9 @@ import {
   WidthType,
   convertMillimetersToTwip,
 } from "docx";
-import { parseInline } from "./inline.js";
+import { parseInline } from "./inline.mjs";
+
+// info: { titlePage, name, group, school, teacher, city }
 
 const FONT = "Times New Roman";
 const SIZE = 28; // 14 pt (в half-points)
@@ -235,5 +237,5 @@ export async function buildDocx(result, info) {
     ],
   });
 
-  return Packer.toBlob(doc);
+  return Packer.toBuffer(doc);
 }

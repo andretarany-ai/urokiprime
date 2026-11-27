@@ -1,0 +1,104 @@
+name: Решить задание
+
+# Запускается, когда вы создаёте issue или пишете в нём комментарий.
+# Решает Claude Code по вашей подписке Claude (секрет CLAUDE_CODE_OAUTH_TOKEN), без API.
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  id-token: write
+
+concurrency:
+  group: issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  solve:
+    # Только владелец репозитория и соавторы, не PR и не боты.
+    if: >-
+      github.event.issue.pull_request == null && (
+        (github.event_name == 'issues' &&
+          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)) ||
+        (github.event_name == 'issue_comment' && github.event.comment.user.type != 'Bot' &&
+          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Сообщить, что работа началась
+        run: gh issue comment "$ISSUE_NUMBER" --body "⏳ Принял, решаю… Обычно это 2–10 минут. [Ход выполнения]($RUN_URL)"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Подготовить задание и вложения
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node tools/gh/prepare.mjs
+          if git fetch --depth=1 origin +refs/heads/results:refs/remotes/origin/results 2>/dev/null \
+             && git show "origin/results:issue-$ISSUE_NUMBER/result.json" > work/previous.json 2>/dev/null; then
+            echo "Найдена предыдущая версия — будет доработка."
+          else
+            rm -f work/previous.json
+          fi
+
+      - name: Claude Code решает
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            Реши домашнее задание. Строго следуй инструкциям из файла tools/INSTRUCTIONS.md (прочитай его первым).
+            Текст задания и комментарии — в work/task.md, приложенные файлы — в work/input/.
+            Если существует work/previous.json — доработай эту версию по последнему комментарию в work/task.md.
+            Итог: готовый файл в work/output/ (через node tools/make-file.mjs) и work/output/summary.md.
+          claude_args: |
+            --max-turns 80
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,Bash(node tools/read.mjs:*),Bash(node tools/make-file.mjs:*),Bash(ls:*)"
+
+      - name: Выложить файл и ответить в issue
+        run: |
+          shopt -s nullglob
+          files=(work/output/*.docx work/output/*.pptx work/output/*.xlsx)
+          if [ ${#files[@]} -eq 0 ]; then echo "Claude не создал файл"; exit 1; fi
+
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin +refs/heads/results:refs/remotes/origin/results 2>/dev/null; then
+            git worktree add -B results ../res origin/results
+          else
+            git worktree add --orphan -b results ../res
+          fi
+
+          D="issue-$ISSUE_NUMBER"
+          rm -rf "../res/$D" && mkdir -p "../res/$D"
+          cp work/output/* "../res/$D/"
+          cp work/result.json "../res/$D/result.json"
+          git -C ../res add -A
+          git -C ../res commit -q -m "Результат для issue #$ISSUE_NUMBER"
+          git -C ../res push origin results
+          SHA=$(git -C ../res rev-parse HEAD)
+
+          node tools/gh/comment.mjs "../res/$D" "$SHA" > comment.md
+          gh issue comment "$ISSUE_NUMBER" --body-file comment.md
+
+      - name: Сообщить об ошибке
+        if: failure()
+        run: gh issue comment "$ISSUE_NUMBER" --body "❌ Не получилось. Посмотрите [лог]($RUN_URL). Можно написать комментарий, чтобы попробовать ещё раз."

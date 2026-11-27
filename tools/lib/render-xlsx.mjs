@@ -27,6 +27,5 @@ export function buildXlsx(result) {
     }));
     XLSX.utils.book_append_sheet(wb, ws, name);
   }
-  const buf = XLSX.write(wb, { type: "array", bookType: "xlsx" });
-  return new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  return XLSX.write(wb, { type: "buffer", bookType: "xlsx" });
 }

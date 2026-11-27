@@ -1,5 +1,5 @@
 import PptxGenJS from "pptxgenjs";
-import { parseInline, stripInline } from "./inline.js";
+import { parseInline, stripInline } from "./inline.mjs";
 
 // Тема презентации
 const C = {
@@ -201,5 +201,5 @@ export async function buildPptx(result, info) {
     notes(slide, s);
   });
 
-  return pptx.write({ outputType: "blob" });
+  return pptx.write({ outputType: "nodebuffer" });
 }

@@ -1,4 +1,4 @@
 node_modules
-dist
+work
+comment.md
 .DS_Store
-.wrangler

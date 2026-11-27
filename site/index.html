@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E2A4A" />
+  <title>Uroki Prime</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <style>
+    :root { --bg:#f3f5fb; --card:#fff; --text:#1f2937; --muted:#6b7280; --line:#e5e7eb; --brand:#1e2a4a; --accent:#f2a541; --primary:#3b5bdb; --soft:#eef1f8; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0f1424; --card:#182036; --text:#e6e9f2; --muted:#9aa3b8; --line:#2a3450; --primary:#5b7cfa; --soft:#1f2942; } }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .hero { background:var(--brand); color:#fff; padding:44px 16px 54px; text-align:center; }
+    .logo { font-size:52px; }
+    h1 { margin:6px 0 4px; font-size:32px; }
+    h1::after { content:""; display:inline-block; width:10px; height:10px; background:var(--accent); border-radius:50%; margin-left:4px; }
+    .hero p { margin:0 auto; max-width:520px; opacity:.85; }
+    .wrap { max-width:720px; margin:-30px auto 40px; padding:0 16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:16px; }
+    .btns { display:grid; gap:10px; }
+    a.btn { display:block; text-align:center; text-decoration:none; padding:15px; border-radius:12px; font-weight:700; font-size:17px; }
+    a.primary { background:var(--primary); color:#fff; }
+    a.secondary { background:var(--soft); color:var(--text); border:1px solid var(--line); }
+    ol { padding-left:22px; margin:0; }
+    li { margin:6px 0; }
+    h2 { font-size:18px; margin:0 0 10px; }
+    .muted { color:var(--muted); font-size:14px; }
+    .formats { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .tag { padding:4px 10px; border-radius:99px; font-size:13px; font-weight:600; color:#fff; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="logo">📚</div>
+    <h1>Uroki Prime</h1>
+    <p>Прикрепи задание — Claude Code решит его и пришлёт готовый файл, который останется скачать и сдать.</p>
+  </header>
+  <main class="wrap">
+    <section class="card btns">
+      <a class="btn primary" id="newTask" href="#">✨ Новое задание</a>
+      <a class="btn secondary" id="myTasks" href="#">📂 Мои задания и готовые файлы</a>
+    </section>
+    <section class="card">
+      <h2>Как это работает</h2>
+      <ol>
+        <li>Нажмите «Новое задание» — откроется форма на GitHub.</li>
+        <li>Перетащите в поле файлы (PDF, Word, PowerPoint, Excel, фото страниц) и/или напишите задание.</li>
+        <li>Через несколько минут в задании появится комментарий со ссылкой <b>«Скачать»</b>.</li>
+        <li>Нужно что-то поправить? Напишите комментарий — получите новую версию.</li>
+      </ol>
+      <div class="formats">
+        <span class="tag" style="background:#2b579a">Word</span>
+        <span class="tag" style="background:#c43e1c">PowerPoint</span>
+        <span class="tag" style="background:#217346">Excel</span>
+      </div>
+    </section>
+    <p class="muted">Проверяйте ответ перед сдачей — ИИ тоже ошибается.</p>
+  </main>
+  <script>
+    // Адрес репозитория вычисляется из адреса сайта: https://<логин>.github.io/<репозиторий>/
+    var owner = location.hostname.split(".")[0];
+    var repoName = location.pathname.split("/").filter(Boolean)[0] || "urokiprime";
+    if (!/github\.io$/.test(location.hostname)) owner = "andretarany-ai";
+    var repo = "https://github.com/" + owner + "/" + repoName;
+    document.getElementById("newTask").href = repo + "/issues/new?template=task.yml";
+    document.getElementById("myTasks").href = repo + "/issues?q=is%3Aissue";
+  </script>
+</body>
+</html>

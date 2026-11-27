@@ -1,0 +1,51 @@
+name: 📚 Новое домашнее задание
+description: Прикрепите файл с заданием и/или напишите его текстом — Claude Code решит и пришлёт готовый файл.
+title: "Задание: "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Задание
+      description: >-
+        Перетащите сюда файлы (PDF, Word, PowerPoint, Excel, фото страниц) и/или напишите задание.
+        Например: «Сделай упр. 3 и 5 на стр. 42», «Презентация на 12 слайдов про фотосинтез», «Реферат на 10 страниц».
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Формат результата
+      options:
+        - Автоматически
+        - Word (.docx)
+        - Презентация (.pptx)
+        - Таблица Excel (.xlsx)
+      default: 0
+  - type: dropdown
+    id: level
+    attributes:
+      label: Уровень
+      options:
+        - Определить по заданию
+        - Начальная школа
+        - 5–9 класс
+        - 10–11 класс
+        - Колледж
+        - Вуз
+      default: 0
+  - type: checkboxes
+    id: title_page
+    attributes:
+      label: Титульный лист
+      options:
+        - label: Добавить титульный лист (для Word)
+  - type: textarea
+    id: student
+    attributes:
+      label: Данные для титульного листа (необязательно)
+      placeholder: |
+        Ф.И.О.: Иванов Иван
+        Класс: 9 «Б»
+        Школа: МБОУ СОШ № 1
+        Учитель: Петрова А. А.
+        Город: Москва
