@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1E2A4A" />
+    <title>Uroki Prime — решатель домашки</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">📚</span>
+        <div>
+          <div class="brand-name">Uroki Prime</div>
+          <div class="brand-sub">загрузи задание — получи готовый файл</div>
+        </div>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Настройки" aria-label="Настройки">⚙️</button>
+    </header>
+
+    <main class="container">
+      <section class="card" id="inputCard">
+        <h2>1. Задание</h2>
+
+        <div id="drop" class="drop" tabindex="0" role="button" aria-label="Загрузить файлы">
+          <input id="fileInput" type="file" multiple hidden
+            accept=".pdf,.docx,.pptx,.xlsx,.xls,.csv,.ods,.txt,.md,.rtf,image/*" />
+          <div class="drop-icon">📎</div>
+          <div class="drop-title">Перетащите файлы или нажмите, чтобы выбрать</div>
+          <div class="drop-hint">PDF, Word, PowerPoint, Excel, фото страниц, текст</div>
+        </div>
+        <ul id="fileList" class="file-list"></ul>
+
+        <label class="label" for="taskText">Текст задания или уточнения <span class="muted">(необязательно, если всё есть в файле)</span></label>
+        <textarea id="taskText" rows="4"
+          placeholder="Например: «Сделай упр. 3 и 5 на стр. 42», «Презентация на 12 слайдов про фотосинтез», «Реферат по истории на 10 страниц»"></textarea>
+
+        <div class="row">
+          <div class="field">
+            <label class="label" for="format">Формат результата</label>
+            <select id="format">
+              <option value="auto">Автоматически</option>
+              <option value="docx">Word (.docx)</option>
+              <option value="pptx">Презентация (.pptx)</option>
+              <option value="xlsx">Таблица Excel (.xlsx)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="level">Уровень</label>
+            <select id="level">
+              <option value="">Определить по заданию</option>
+              <option value="начальная школа">Начальная школа</option>
+              <option value="5–9 класс">5–9 класс</option>
+              <option value="10–11 класс">10–11 класс</option>
+              <option value="колледж">Колледж</option>
+              <option value="вуз">Вуз</option>
+            </select>
+          </div>
+        </div>
+
+        <details class="details" id="titleDetails">
+          <summary>Данные для титульного листа</summary>
+          <label class="check"><input type="checkbox" id="titlePage" /> Добавить титульный лист (Word)</label>
+          <div class="row">
+            <div class="field"><label class="label" for="studentName">Ф.И.О.</label><input id="studentName" type="text" autocomplete="name" /></div>
+            <div class="field"><label class="label" for="studentGroup">Класс / группа</label><input id="studentGroup" type="text" /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label class="label" for="school">Учебное заведение</label><input id="school" type="text" /></div>
+            <div class="field"><label class="label" for="teacher">Учитель / преподаватель</label><input id="teacher" type="text" /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label class="label" for="city">Город</label><input id="city" type="text" /></div>
+          </div>
+        </details>
+
+        <button id="solveBtn" class="primary">✨ Решить</button>
+        <div id="error" class="error" hidden></div>
+      </section>
+
+      <section class="card" id="progressCard" hidden>
+        <div class="progress-head">
+          <div class="spinner"></div>
+          <div>
+            <div id="progressTitle" class="progress-title">Читаю задание…</div>
+            <div id="progressSub" class="muted small">Обычно это занимает 1–5 минут</div>
+          </div>
+        </div>
+        <div class="bar"><div id="barFill" class="bar-fill"></div></div>
+        <button id="cancelBtn" class="ghost">Отменить</button>
+      </section>
+
+      <section class="card" id="resultCard" hidden>
+        <h2>2. Готово</h2>
+        <div id="understood" class="understood"></div>
+        <div id="explanation" class="explanation"></div>
+
+        <div class="download">
+          <div class="file-badge" id="fileBadge">DOCX</div>
+          <div class="file-meta">
+            <div id="fileName" class="file-name"></div>
+            <div id="fileInfo" class="muted small"></div>
+          </div>
+          <button id="downloadBtn" class="primary">⬇️ Скачать</button>
+        </div>
+
+        <details class="details" open>
+          <summary>Предпросмотр</summary>
+          <div id="preview" class="preview"></div>
+        </details>
+
+        <div class="followup">
+          <label class="label" for="followText">Что-то поправить?</label>
+          <textarea id="followText" rows="2" placeholder="Например: «Сделай подробнее задание 2», «Добавь ещё 3 слайда», «Сократи до 2 страниц»"></textarea>
+          <div class="row-btns">
+            <button id="followBtn" class="secondary">🔁 Доработать</button>
+            <button id="newBtn" class="ghost">Новое задание</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="footnote muted small">
+        Проверяйте ответ перед сдачей — ИИ тоже ошибается. Файлы отправляются напрямую в Claude (Anthropic) и нигде больше не хранятся.
+      </p>
+    </main>
+
+    <dialog id="settings" class="dialog">
+      <form method="dialog" class="dialog-body">
+        <h2>Настройки</h2>
+        <p class="muted small">
+          Сайт работает через Claude API. Нужен API-ключ из
+          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.
+          Ключ хранится только в этом браузере.
+        </p>
+        <label class="label" for="apiKey">API-ключ Anthropic (или пароль прокси)</label>
+        <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off" />
+
+        <label class="label" for="model">Модель</label>
+        <select id="model">
+          <option value="claude-opus-5-5">Claude Opus 5.5 — лучшее качество</option>
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5 — быстрее и дешевле</option>
+          <option value="claude-haiku-5-5">Claude Haiku 5.5 — самый дешёвый</option>
+        </select>
+
+        <label class="label" for="effort">Глубина размышлений</label>
+        <select id="effort">
+          <option value="medium">Средняя</option>
+          <option value="high">Высокая (сложные задачи)</option>
+          <option value="low">Низкая (быстро)</option>
+        </select>
+
+        <details class="details">
+          <summary>Свой прокси-сервер (для общего доступа)</summary>
+          <p class="muted small">Если вы развернули прокси из папки <code>worker/</code>, укажите его адрес — тогда в поле выше вводится пароль сайта, а не ключ.</p>
+          <input id="baseURL" type="url" placeholder="https://uroki-proxy.example.workers.dev" />
+        </details>
+
+        <div class="row-btns">
+          <button id="saveSettings" class="primary" value="save">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
