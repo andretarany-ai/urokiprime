@@ -1,0 +1,113 @@
+{
+  "format": "docx",
+  "file_name": "Казка на аудіювання - Lucky the Little Fox",
+  "title": "Авторська казка на аудіювання для дітей 5–6 років",
+  "subtitle": "“Lucky the Little Fox and the Magic Rainbow”",
+  "subject": "Англійська мова",
+  "info": { "titlePage": false, "name": "", "group": "", "school": "", "teacher": "", "city": "" },
+  "document": [
+    { "kind": "heading2", "text": "1. Загальна інформація" },
+    { "kind": "table", "rows": [
+      ["Параметр", "Опис"],
+      ["Вид роботи", "Авторська казка з рухливими завданнями (Total Physical Response) на аудіювання"],
+      ["Вік дітей", "5–6 років, рівень Pre-A1 (початківці)"],
+      ["Тривалість", "15–20 хвилин"],
+      ["Тема", "Colours (кольори), Animals (тварини), Actions (дії)"],
+      ["Мовна мета", "Розуміти на слух слова: red, yellow, blue, green, fox, rabbit, bird, frog; команди: jump, clap, run, stop, look"],
+      ["Матеріали", "Іграшка-лисеня (або малюнок), 4 картки кольорів (red, yellow, blue, green), 4 картки тварин, кольорові стрічки або кубики, музика для паузи"],
+      ["Навички", "Аудіювання, реакція на слово, фізична активність, повторення вголос"]
+    ]},
+    { "kind": "heading2", "text": "2. Мета та очікувані результати" },
+    { "kind": "bullets", "items": [
+      "Розвивати вміння розуміти англійське мовлення на слух.",
+      "Закріпити назви чотирьох кольорів і чотирьох тварин.",
+      "Навчити виконувати прості команди англійською мовою.",
+      "Викликати позитивне ставлення до англійської мови через гру та історію.",
+      "Після заняття діти можуть показати потрібний колір чи тварину та виконати дію за словом вчителя."
+    ]},
+    { "kind": "heading2", "text": "3. Підготовка (Warm-up, 3 хвилини)" },
+    { "kind": "paragraph", "text": "Вчитель показує іграшку-лисеня й каже англійською. Діти повторюють слова та рухи разом із вчителем." },
+    { "kind": "bullets", "items": [
+      "“Hello, children! Today we have a new friend. Look! This is Lucky the little fox.”",
+      "“Say hello to Lucky! Hello, Lucky!”",
+      "“Let’s say the colours: red, yellow, blue, green. Point to something red! Point to something blue!”",
+      "“Now let’s practise the actions: jump, clap, run, stop. Great job!”"
+    ]},
+    { "kind": "heading2", "text": "4. Правила слухання" },
+    { "kind": "paragraph", "text": "Перед казкою вчитель домовляється з дітьми про «чарівні слова». Коли діти чують їх у казці, вони виконують певну дію:" },
+    { "kind": "table", "rows": [
+      ["Чарівне слово", "Дія дітей"],
+      ["red", "підняти червону картку або руки вгору"],
+      ["yellow", "покружляти на місці"],
+      ["blue", "присісти"],
+      ["green", "потопати ногами"],
+      ["rainbow", "намалювати руками дугу в повітрі"]
+    ]},
+    { "kind": "heading2", "text": "5. Текст казки “Lucky the Little Fox and the Magic Rainbow”" },
+    { "kind": "paragraph", "text": "Вчитель читає повільно, чітко, з інтонацією, показує жестами та картками. Кожну частину можна прочитати двічі." },
+    { "kind": "heading3", "text": "Part 1. The grey day" },
+    { "kind": "paragraph", "text": "Once upon a time, there was a little fox. His name was Lucky. Lucky lived in a big green forest. One morning, Lucky woke up and looked around. “Oh no!” said Lucky. “The forest is grey! Where are the colours?”" },
+    { "kind": "paragraph", "text": "*Питання до дітей:* “Is the forest grey?” — “Yes!” (діти кивають головою). “Is Lucky happy or sad?” — “Sad!”" },
+    { "kind": "heading3", "text": "Part 2. Lucky meets the rabbit" },
+    { "kind": "paragraph", "text": "Lucky walked and walked. Then he saw a rabbit. The rabbit was sitting under a tree. “Hello, Rabbit!” said Lucky. “Hello, Lucky!” said the rabbit. “Do you know where the colours are?” asked Lucky. “No,” said the rabbit, “but I can help you. Let’s jump! Jump, jump, jump!” Lucky and the rabbit jumped together." },
+    { "kind": "paragraph", "text": "*Дія:* усі діти стрибають тричі разом із кроликом." },
+    { "kind": "heading3", "text": "Part 3. Lucky meets the bird" },
+    { "kind": "paragraph", "text": "Soon they saw a little bird on a branch. The bird said, “I know a secret! The colours are in the magic rainbow. The rainbow is behind the big hill. Run to the hill!” “Let’s run!” said Lucky. They ran and ran. Then the bird said, “Stop!” Lucky and the rabbit stopped." },
+    { "kind": "paragraph", "text": "*Дія:* діти біжать на місці, а на слово “Stop!” завмирають." },
+    { "kind": "heading3", "text": "Part 4. Lucky meets the frog" },
+    { "kind": "paragraph", "text": "By the river, they met a frog. The frog was sad. “I can’t find my colour,” said the frog. “I want to be green again!” “Don’t worry,” said Lucky. “We will find the colours together. Clap your hands, friends! Clap, clap, clap!” Everybody clapped their hands, and the frog smiled." },
+    { "kind": "paragraph", "text": "*Дія:* діти плескають у долоні тричі." },
+    { "kind": "heading3", "text": "Part 5. The magic rainbow" },
+    { "kind": "paragraph", "text": "At last, they came to the hill. And there it was — the magic rainbow! It was big and beautiful. The rainbow said, “Hello, friends! I can give you the colours, but you must listen carefully.”" },
+    { "kind": "paragraph", "text": "“First, a red colour for the apples. Red!” — and the apples became red." },
+    { "kind": "paragraph", "text": "“Now a yellow colour for the sun. Yellow!” — and the sun became yellow." },
+    { "kind": "paragraph", "text": "“Next, a blue colour for the sky and the river. Blue!” — and the sky became blue." },
+    { "kind": "paragraph", "text": "“And finally, a green colour for the trees and for the frog. Green!” — and the forest became green again." },
+    { "kind": "paragraph", "text": "*Дія:* на кожен колір діти піднімають відповідну картку та виконують свій рух із таблиці «чарівних слів»." },
+    { "kind": "heading3", "text": "Part 6. Happy end" },
+    { "kind": "paragraph", "text": "The forest was beautiful again! The frog was green and happy. The rabbit jumped, the bird sang, and Lucky smiled. “Thank you, magic rainbow!” said Lucky. “Thank you, friends!” Then they all danced together. The end." },
+    { "kind": "paragraph", "text": "*Дія:* усі діти танцюють під музику, а вчитель каже: “Well done, everybody! Bye-bye, Lucky!”" },
+    { "kind": "heading2", "text": "6. Завдання після слухання" },
+    { "kind": "heading3", "text": "Вправа 1. “Show me!” (показати картку)" },
+    { "kind": "paragraph", "text": "Вчитель називає слова, діти піднімають потрібну картку." },
+    { "kind": "bullets", "items": [
+      "“Show me the sun’s colour!” (yellow)",
+      "“Show me the colour of the apples!” (red)",
+      "“Show me the colour of the sky!” (blue)",
+      "“Show me the colour of the frog!” (green)"
+    ]},
+    { "kind": "heading3", "text": "Вправа 2. “True or false?” (Так / Ні)" },
+    { "kind": "paragraph", "text": "Діти показують «великий палець вгору» (true) або «вниз» (false)." },
+    { "kind": "table", "rows": [
+      ["Речення, яке каже вчитель", "Правильна відповідь"],
+      ["Lucky is a fox.", "True"],
+      ["Lucky lives in the sea.", "False"],
+      ["The rabbit can jump.", "True"],
+      ["The frog is red.", "False (the frog is green)"],
+      ["The rainbow gives the colours.", "True"]
+    ]},
+    { "kind": "heading3", "text": "Вправа 3. “Who is it?” (хто це?)" },
+    { "kind": "paragraph", "text": "Вчитель описує героя, діти показують картку тварини." },
+    { "kind": "bullets", "items": [
+      "“I am small. I can fly. I sing a song.” (bird)",
+      "“I am green. I live near the river. I can jump.” (frog)",
+      "“I have long ears. I like carrots.” (rabbit)",
+      "“I am orange. I have a big tail.” (fox)"
+    ]},
+    { "kind": "heading3", "text": "Вправа 4. Гра “Colour Run”" },
+    { "kind": "paragraph", "text": "На підлозі розкладено кольорові картки в різних кутках кімнати. Вчитель каже: “Run to red! Run to blue! Jump to green! Clap on yellow!” Діти біжать до потрібного кольору та виконують дію. Хто помилився — не виходить із гри, а просто дивиться на друзів і пробує знову." },
+    { "kind": "heading2", "text": "7. Завершення (Cool-down, 2 хвилини)" },
+    { "kind": "paragraph", "text": "Вчитель разом із дітьми промовляє римівку з рухами:" },
+    { "kind": "quote", "text": "Red, red, clap your hands. Yellow, yellow, turn around. Blue, blue, sit down low. Green, green, up we go! Goodbye, Lucky, see you soon!" },
+    { "kind": "heading2", "text": "8. Оцінювання та поради вчителю" },
+    { "kind": "bullets", "items": [
+      "Оцінюється не правильність вимови, а реакція на слух: чи показала дитина потрібну картку або дію.",
+      "Хваліть усіх дітей: “Good job!”, “Well done!”, “Super!”.",
+      "Говоріть повільно, робіть паузи, використовуйте жести й міміку.",
+      "Казку можна повторити через кілька днів — діти охоче слухають знайоме й краще запам’ятовують слова.",
+      "Для сильніших дітей додайте запитання: “What colour is the sky?”, “Who helps Lucky?”."
+    ]}
+  ],
+  "slides": [],
+  "sheets": []
+}
