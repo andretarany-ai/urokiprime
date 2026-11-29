@@ -1,0 +1,21 @@
+{
+  "format": "docx",
+  "file_name": "English - Writing Practice D",
+  "title": "Writing Practice. Task D",
+  "subtitle": "An email to a friend",
+  "subject": "English",
+  "info": { "titlePage": false, "name": "", "group": "", "school": "", "teacher": "", "city": "" },
+  "document": [
+    {"kind":"heading2","text":"Task D"},
+    {"kind":"paragraph","text":"*Email to Dave*"},
+    {"kind":"paragraph","text":"Hi Dave,"},
+    {"kind":"paragraph","text":"Thanks for your last email. I'm sorry I didn't reply sooner, but I've been really busy with the move. How have you been? I hope everything is going well with you."},
+    {"kind":"paragraph","text":"I'm writing to tell you all my news. The good news is that we've finally settled into our new house, and I'm really happy about it! I've just started at a new school, and I've already made a few friends there. It was a bit hard at first, but now I feel much better."},
+    {"kind":"paragraph","text":"You asked what my new place is like. Well, it's a lovely two-storey house with a small garden. It has got three bedrooms, a big kitchen and a bright living room. It has just been painted, so everything looks fresh and clean. It is spacious and cosy, and there is a quiet park just round the corner. My room is on the top floor, and I love the view from my window."},
+    {"kind":"paragraph","text":"As for the summer, I haven't got any special plans yet. I was wondering if you would like to come and stay with us for a few days. We could go swimming in the lake, ride bikes and play computer games in the evenings. There is a spare bed in my room, so you would be very comfortable. Would you like to come?"},
+    {"kind":"paragraph","text":"Well, that's all for now. I have to go and help my mum in the garden. Make sure you write and tell me your news, and let me know what you think about the visit. I'm waiting for your reply!"},
+    {"kind":"paragraph","text":"Take care,"}
+  ],
+  "slides": [],
+  "sheets": []
+}
